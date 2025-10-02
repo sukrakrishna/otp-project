@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Generator</title>
+  <style>
+    * {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 380px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .container h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #ddd;
+    }
+
+    input:focus {
+      box-shadow: 0 0 8px #00ffcc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #00ffcc, #0099ff);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .otp-box {
+      margin-top: 25px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: #444;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #222;
+      background: rgba(255, 255, 255, 0.9);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      width: 100px;
+    }
+
+    .copy-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #444;
+      transition: 0.3s;
+    }
+
+    .copy-btn:hover svg {
+      fill: #00b894;
+      transform: scale(1.1);
+    }
+
+    .tooltip {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #00ffcc;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 OTP Generator</h1>
+    <div>
+      <label for="mobile">Enter Mobile No:</label>
+      <input id="mobile" type="text" placeholder="10-digit mobile number">
+    </div>
+    <button onclick="generateOtp()">Generate OTP</button>
+
+    <div id="display" class="otp-box">
+      <span id="otp-text"></span>
+      <button class="copy-btn" onclick="copyOtp()" title="Copy OTP">
+
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 
+                   4H8c-1.1 0-2 .9-2 2v16c0 
+                   1.1.9 2 2 2h11c1.1 0 2-.9 
+                   2-2V7c0-1.1-.9-2-2-2zm0 
+                   18H8V7h11v16z"/>
+        </svg>
+      </button>
+    </div>
+    <div id="tooltip" class="tooltip">✅ OTP copied!</div>
+  </div>
+
+  <script>
+    function generateOtp() {
+      const mobile = document.getElementById('mobile').value.trim();
+      const display = document.getElementById('display');
+      const otpText = document.getElementById('otp-text');
+      const tooltip = document.getElementById('tooltip');
+
+      if (!/^\d{10}$/.test(mobile)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        display.style.display = "none";
+        tooltip.style.display = "none";
+        return;
+      }
+
+      const otp = Math.floor(100000 + Math.random() * 900000); 
+      otpText.innerText = otp;
+      display.style.display = "flex";
+      tooltip.style.display = "none";
+    }
+
+    function copyOtp() {
+      const otp = document.getElementById('otp-text').innerText;
+      const tooltip = document.getElementById('tooltip');
+
+      if (otp) {
+        navigator.clipboard.writeText(otp).then(() => {
+          tooltip.style.display = "block";
+          setTimeout(() => {
+            tooltip.style.display = "none";
+          }, 2000);
+        });
+      }
+    }
+
+    
+    document.getElementById("mobile").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        generateOtp();
+      }
+    });
+  </script>
+</body>
+</html>
